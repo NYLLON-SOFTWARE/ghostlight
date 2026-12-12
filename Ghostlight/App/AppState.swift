@@ -819,8 +819,8 @@ final class AppState: ObservableObject {
             }
         }
 
-        if !handled && trackingMode == .manual && !isFramingLocked {
-            if phase == .changed {
+        if !handled && trackingMode == .manual {
+            if phase == .changed && !isFramingLocked {
                 manualEyeProvider.orbit(deltaX: delta.x, deltaY: delta.y, around: stageGeometry.stagePivot)
             } else if phase == .ended {
                 calibrationStore.settings.manualEyeMeters = manualEyeProvider.currentEyeMeters

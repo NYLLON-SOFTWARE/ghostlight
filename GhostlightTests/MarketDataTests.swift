@@ -832,9 +832,15 @@ final class MarketDataTests: XCTestCase {
     func testFramingLockAlsoGuardsManualOrbitAndCalibrationZoom() {
         let state = AppState()
         state.trackingMode = .manual
-        let eye = state.manualEyeProvider.currentEyeMeters
-        state.isFramingLocked = true
         state.setStageMode(.droid)
+        let originalEye = state.manualEyeProvider.currentEyeMeters
+        defer { state.calibrationStore.settings.manualEyeMeters = originalEye }
+        state.handleFloorDrag(point: .zero, delta: SIMD2<Float>(0.1, 0), phase: .changed)
+        let eye = state.manualEyeProvider.currentEyeMeters
+        XCTAssertNotEqual(eye, originalEye)
+        state.isFramingLocked = true
+        state.handleFloorDrag(point: .zero, delta: .zero, phase: .ended)
+        XCTAssertEqual(state.calibrationStore.settings.manualEyeMeters, eye)
         state.handleFloorDrag(point: .zero, delta: SIMD2<Float>(0.1, 0.1), phase: .changed)
         XCTAssertEqual(state.manualEyeProvider.currentEyeMeters, eye)
         state.setStageMode(.calibration)
