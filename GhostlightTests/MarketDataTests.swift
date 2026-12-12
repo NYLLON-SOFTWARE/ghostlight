@@ -829,6 +829,23 @@ final class MarketDataTests: XCTestCase {
     }
 
     @MainActor
+    func testFramingLockPreventsPinchWithoutPausingAutoRotation() {
+        let state = AppState()
+        state.setStageMode(.droid)
+        state.handleFloorPinch(scale: 1.2)
+        XCTAssertEqual(state.stageScale, 1.2)
+        state.beginTurntableDrag()
+        state.isFramingLocked = true
+        state.handleFloorPinch(scale: 0.5)
+        XCTAssertEqual(state.stageScale, 1.2)
+        state.syncActiveContentTransformsForRender(dt: 0.04, timestamp: 1)
+        XCTAssertGreaterThan(state.liveTurntableAngle, 0)
+        state.isFramingLocked = false
+        state.handleFloorPinch(scale: 0.75)
+        XCTAssertEqual(state.stageScale, 0.9, accuracy: 1e-6)
+    }
+
+    @MainActor
     func testImportedAssetFloorDragRotationPersistsAcrossRenderFrames() throws {
         let device = try XCTUnwrap(MTLCreateSystemDefaultDevice())
         let boxMesh = try XCTUnwrap(ProceduralPrimitives.makeBox(device: device, size: SIMD3<Float>(0.03, 0.03, 0.03)))
@@ -848,6 +865,14 @@ final class MarketDataTests: XCTestCase {
 
         let draggedYaw = assetContent.yawAngle
         XCTAssertGreaterThan(abs(draggedYaw), 0.5, "Horizontal floor drag must rotate imported asset yaw")
+
+        appState.handleFloorDrag(point: .zero, delta: .zero, phase: .began)
+        appState.isFramingLocked = true
+        appState.handleFloorDrag(point: .zero, delta: SIMD2<Float>(0.2, 0.2), phase: .changed)
+        appState.handleFloorDrag(point: .zero, delta: .zero, phase: .ended)
+        XCTAssertEqual(assetContent.yawAngle, draggedYaw)
+        XCTAssertEqual(assetContent.pitchAngle, 0)
+        appState.isFramingLocked = false
         XCTAssertEqual(appState.liveTurntableAngle, draggedYaw, accuracy: 1e-5)
 
         // Simulate multiple render frames after drag ends

@@ -43,12 +43,14 @@ struct VerticalZoomSliderPill: View {
                 .gesture(
                     DragGesture(minimumDistance: 0)
                         .onChanged { value in
+                            guard !appState.isFramingLocked else { return }
                             let norm = 1.0 - min(max(value.location.y / h, 0), 1)
                             let targetScale = minScale + Float(norm) * (maxScale - minScale)
                             appState.setStageScale(targetScale)
                         }
                 )
                 .onTapGesture(count: 2) {
+                    guard !appState.isFramingLocked else { return }
                     withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) {
                         appState.setStageScale(1.0)
                     }
@@ -78,9 +80,10 @@ struct VerticalZoomSliderPill: View {
         .contentShape(Capsule())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Stage Zoom")
-        .accessibilityValue(String(format: "%.0f percent", appState.stageScale * 100.0))
+        .accessibilityValue(appState.isFramingLocked ? "Locked" : String(format: "%.0f percent", appState.stageScale * 100.0))
         .accessibilityHint("Drag vertically to zoom or double-tap to reset to 100 percent")
         .accessibilityAdjustableAction { direction in
+            guard !appState.isFramingLocked else { return }
             switch direction {
             case .increment:
                 appState.setStageScale(appState.stageScale + 0.10)
@@ -90,6 +93,7 @@ struct VerticalZoomSliderPill: View {
                 break
             }
         }
+        .disabled(appState.isFramingLocked)
     }
 }
 
@@ -231,6 +235,7 @@ struct FrostedTurntableArc: View {
             .gesture(
                 DragGesture(minimumDistance: 2)
                     .onChanged { value in
+                        guard !appState.isFramingLocked else { return }
                         if !isDraggingArc {
                             isDraggingArc = true
                             appState.beginTurntableDrag()
@@ -252,6 +257,7 @@ struct FrostedTurntableArc: View {
                     }
             )
             .onTapGesture(count: 2) {
+                guard !appState.isFramingLocked else { return }
                 withAnimation(.spring(response: 0.30, dampingFraction: 0.80)) {
                     appState.resetTurntableAndScale()
                 }
@@ -259,9 +265,10 @@ struct FrostedTurntableArc: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("360 Turntable Dial")
-        .accessibilityValue(String(format: "%d degrees", Int((Double(appState.liveTurntableAngle) * 180.0 / Double.pi).rounded())))
+        .accessibilityValue(appState.isFramingLocked ? "Locked" : String(format: "%d degrees", Int((Double(appState.liveTurntableAngle) * 180.0 / Double.pi).rounded())))
         .accessibilityHint("Drag horizontally to rotate the 3D stage or double-tap to reset")
         .accessibilityAdjustableAction { direction in
+            guard !appState.isFramingLocked else { return }
             let stepRadians: Float = Float.pi / 12.0 // 15° increments
             switch direction {
             case .increment:
@@ -271,6 +278,11 @@ struct FrostedTurntableArc: View {
             @unknown default:
                 break
             }
+        }
+        .disabled(appState.isFramingLocked)
+        .onChange(of: appState.isFramingLocked) { _, _ in
+            lastDragX = nil
+            isDraggingArc = false
         }
     }
 }
@@ -1111,6 +1123,8 @@ struct MarketAndModelsSheet: View {
                 // 5. Turntable & Scale Reset
                 Section("Stage Framing") {
                     Toggle("Auto-Rotate 3D Stage", isOn: $appState.isAutoRotateEnabled)
+                    Toggle("Lock Rotation & Zoom Gestures", isOn: $appState.isFramingLocked)
+                        .accessibilityHint("Keeps tracking and automatic rotation active")
 
                     let deg = Int((Double(appState.liveTurntableAngle) * 180.0 / Double.pi).rounded())
                     HStack {
@@ -1126,6 +1140,7 @@ struct MarketAndModelsSheet: View {
                     } label: {
                         Label("Reset Angle (0°) & Zoom (1.0×)", systemImage: "arrow.counterclockwise.circle")
                     }
+                    .disabled(appState.isFramingLocked)
                 }
             }
             .scrollContentBackground(.hidden)

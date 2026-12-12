@@ -86,6 +86,16 @@ final class AppState: ObservableObject {
     /// with zero SwiftUI `objectWillChange` churn.
     private(set) var liveTurntableAngle: Float = 0.0
     static let autoRotateSpeedRadiansPerSecond: Float = 0.36
+    @Published var isFramingLocked = false {
+        didSet {
+            guard isFramingLocked, isUserDraggingTurntable else { return }
+            if stageMode == .assets {
+                handleFloorDrag(point: .zero, delta: .zero, phase: .ended)
+            } else {
+                endTurntableDrag()
+            }
+        }
+    }
     private var isUserDraggingTurntable: Bool = false
     private var autoRotateResumeRamp: Float = 1.0
     private var lastTurntablePublishTime: CFTimeInterval = 0
@@ -783,6 +793,7 @@ final class AppState: ObservableObject {
         )
 
         let assetContent = (stageMode == .assets) ? activeImportedContent : nil
+        if assetContent != nil, isFramingLocked, phase != .ended { return }
         if assetContent != nil, phase == .began {
             beginTurntableDrag()
         }
@@ -821,6 +832,7 @@ final class AppState: ObservableObject {
         noteUserInteraction()
         guard scale.isFinite, scale > 0.05 else { return }
         if stageMode == .stocks || stageMode == .droid || stageMode == .mirror || stageMode == .assets {
+            guard !isFramingLocked else { return }
             setStageScale(stageScale * scale)
         } else if trackingMode == .manual {
             manualEyeProvider.zoom(scaleFactor: scale, around: stageGeometry.stagePivot)
