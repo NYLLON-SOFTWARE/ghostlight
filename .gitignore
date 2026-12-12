@@ -1,0 +1,49 @@
+# Xcode / Swift
+.DS_Store
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcarchive
+*.local.xcconfig
+xcuserdata/
+DerivedData/
+build/
+.build/
+.swiftpm/
+*.xcuserdatad/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Signing & Secrets
+.env
+.env.*
+*.p12
+*.cer
+*.mobileprovision
+
+# Local AI / Agent Tooling
+.agent/
+.agents/
+.claude/
+.codex/
+.gemini/
+
+# Timeline / Playgrounds / Previews
+timeline.xctimeline
+playground.xcworkspace
+
+# Logs & Coverage
+*.log
+*.profraw
+*.profdata
+*.xcresult
+
+# Python scratch
+__pycache__/
+*.pyc

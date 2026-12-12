@@ -1,0 +1,743 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		705758EC5F5B7E9439BF8F3F /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4379D769FCD7DE0DB045193 /* AppState.swift */; };
+		3ACABD5284A3A2BC807C68CF /* GhostlightApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED560DAFD59CEA71EE9273AD /* GhostlightApp.swift */; };
+		6494151319678EFF1D25BBC6 /* AssetImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F01D4B3317C0FD78468A053 /* AssetImporter.swift */; };
+		B103F103E20243039404A507 /* GLBAvatarImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A103F103E20243039404A507 /* GLBAvatarImporter.swift */; };
+		AD7CD6614A1743AD41DD4074 /* ImportedAssetLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 867F02DCB22FF211954E0D9A /* ImportedAssetLibrary.swift */; };
+		4E53F3A891B3D39CACC7A189 /* StageNormalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B290351192D73F946068F9A /* StageNormalizer.swift */; };
+		8895D4A5FA01E2C1B63F73FA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FA436C5E0CFEF2EAA9E92F96 /* Assets.xcassets */; };
+		00303B79968A0AE34D3B959B /* CalibrationCubeContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = F81D34DCFE2AF3B4410B7C85 /* CalibrationCubeContent.swift */; };
+		BEAB79D234F7E0BF6533828F /* HoloBotContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6003B6E6512C67B2C8B8950A /* HoloBotContent.swift */; };
+		B104F104E20243039404A508 /* HoloMirrorContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A104F104E20243039404A508 /* HoloMirrorContent.swift */; };
+		25BC72760EF636FC96964E6D /* HoloStocksContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6B247FF41FC283418A9D7C5 /* HoloStocksContent.swift */; };
+		D275995019747F1901FC8EB9 /* MarketDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F98EBB0212C6B8B34A225685 /* MarketDataProvider.swift */; };
+		B66DF29CBB636BFDE53E3F0C /* StageShaders.metal in Copy Metal Shaders */ = {isa = PBXBuildFile; fileRef = 22C5C753B53A0113F019DEF7 /* StageShaders.metal */; };
+		33F8F43779D09CFAE12ED271 /* MetalStageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB1E9D5359840F315050309 /* MetalStageView.swift */; };
+		CED4BCD87463721567CD2712 /* StageRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07F242C0F465F84F57A849AA /* StageRenderer.swift */; };
+		C543F9B970F793BFEA1AFE06 /* SceneIR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C516B27F735B1AF4652FF9A /* SceneIR.swift */; };
+		6A505F860C25C196A196A925 /* FoldedStageGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9A6CD300B0F7F97E948F72 /* FoldedStageGeometry.swift */; };
+		47F3D2BFA8CBCB4E4812A17F /* PanelProjection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6A75FCF72A4703467114E74 /* PanelProjection.swift */; };
+		BE6E2933008523675CD16BC4 /* ARKitFaceEyeProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E298AC89006A6FC05025BD5 /* ARKitFaceEyeProvider.swift */; };
+		B102F102E20243039404A506 /* AvatarExpressionFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A102F102E20243039404A506 /* AvatarExpressionFilter.swift */; };
+		B101F101E20243039404A505 /* AvatarTrackingFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = A101F101E20243039404A505 /* AvatarTrackingFrame.swift */; };
+		3F5DABBA2A0CA2E80F5781A1 /* CalibrationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287C4754CA62A5231D8F7FB6 /* CalibrationStore.swift */; };
+		D685D804276B13D069861D5B /* EyeTrackingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 592D583394ADE6452688EF79 /* EyeTrackingProvider.swift */; };
+		EB6DE1CB64F08F0226278264 /* OneEuroFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5ECACA058CEFD1414E123BF /* OneEuroFilter.swift */; };
+		9862AFC8E7AEDEF4A667EA20 /* PhoropterCalibrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ECE37DD437E4834E260F578 /* PhoropterCalibrator.swift */; };
+		959181A77C495622EF6204A1 /* PosePredictor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59DD787C33848A892CE98650 /* PosePredictor.swift */; };
+		955EA5D33FC4FB833E2AC688 /* DiagnosticsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E770B3E63F29BBA17163D80 /* DiagnosticsSheet.swift */; };
+		B16D0DB8974A4202012F0C47 /* FloorControlBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2012086FACB28C4053BF6182 /* FloorControlBar.swift */; };
+		19DD407E78C0F3015C87A56C /* PhoropterOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35318C6A0C7CDE462CB1CE51 /* PhoropterOverlayView.swift */; };
+		7B1650220174AEB7ADB99B5E /* PostureOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B147580C78E40629D3F5D692 /* PostureOverlayView.swift */; };
+		B105F105E20243039404A509 /* AvatarTrackingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A105F105E20243039404A509 /* AvatarTrackingTests.swift */; };
+		B106F106E20243039404A50A /* HoloAvatarPipelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A106F106E20243039404A50A /* HoloAvatarPipelineTests.swift */; };
+		B71E7CCC13872EB2DAA31535 /* MarketDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA12B40DEE4078957570F580 /* MarketDataTests.swift */; };
+		F0750F9F3945C14386F16B94 /* PanelProjectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D3BE97438F50D3316029F34 /* PanelProjectionTests.swift */; };
+		298F63480ABFB656546BE60F /* StageNormalizerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2E89145418873E3D2FF6F1F /* StageNormalizerTests.swift */; };
+		6A0B8C5E6E1043B9E8F20A39 /* TrackerMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36BFD56E865E5BC1B2FEAE87 /* TrackerMathTests.swift */; };
+		1EB15D8E3D707F16A82F784C /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 31C41D56BE83388483F955C7 /* Metal.framework */; };
+		CBA13A1E8871E2A4C59069DD /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F257EC2577C8BEC340DDB1CE /* MetalKit.framework */; };
+		7FE84AF93A9F82CFD983F3BE /* ModelIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 490DEB87F1E0DEC60E28BEC9 /* ModelIO.framework */; };
+		EC876ED71A7ADB643A2D4566 /* ARKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 72BA0E9212A9EEAC578DD096 /* ARKit.framework */; };
+		9C9ADE57A6CFC0B510F16793 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 61CC3C4B294953B388D9B1DE /* AVFoundation.framework */; };
+		2B7E30969D13CF712FF12D23 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A9E0FD6293B4B5EC3BF1165 /* CoreMotion.framework */; };
+		FD21F2FC75098D6824F9324E /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AFAD17F95A2F0085D67A7616 /* QuartzCore.framework */; };
+		A49CCD2F1DA42A8519D1E3AA /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9A851080AB1863C337CE4459 /* SwiftUI.framework */; };
+		6EAACF4866F9705E370E1D0C /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 163BA5B0EC92BB31BD012972 /* UniformTypeIdentifiers.framework */; };
+		91114D6A98C1FF4F2993F81A /* Vision.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5902F8C2BB2D0C51A542896A /* Vision.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		956157DD8056BEE5CD1A1203 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 093EC0071C82FD6BDEC40E47 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FB01EC7D8FF5DEB4FC85B061;
+			remoteInfo = Ghostlight;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		BD76734EC53A9BFF327005D4 /* Copy Metal Shaders */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 7;
+			files = (
+				B66DF29CBB636BFDE53E3F0C /* StageShaders.metal in Copy Metal Shaders */,
+			);
+			name = "Copy Metal Shaders";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		C4379D769FCD7DE0DB045193 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		ED560DAFD59CEA71EE9273AD /* GhostlightApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GhostlightApp.swift; sourceTree = "<group>"; };
+		4F01D4B3317C0FD78468A053 /* AssetImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetImporter.swift; sourceTree = "<group>"; };
+		A103F103E20243039404A507 /* GLBAvatarImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GLBAvatarImporter.swift; sourceTree = "<group>"; };
+		867F02DCB22FF211954E0D9A /* ImportedAssetLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportedAssetLibrary.swift; sourceTree = "<group>"; };
+		8B290351192D73F946068F9A /* StageNormalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StageNormalizer.swift; sourceTree = "<group>"; };
+		FA436C5E0CFEF2EAA9E92F96 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F81D34DCFE2AF3B4410B7C85 /* CalibrationCubeContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrationCubeContent.swift; sourceTree = "<group>"; };
+		6003B6E6512C67B2C8B8950A /* HoloBotContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoloBotContent.swift; sourceTree = "<group>"; };
+		A104F104E20243039404A508 /* HoloMirrorContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoloMirrorContent.swift; sourceTree = "<group>"; };
+		B6B247FF41FC283418A9D7C5 /* HoloStocksContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoloStocksContent.swift; sourceTree = "<group>"; };
+		F98EBB0212C6B8B34A225685 /* MarketDataProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketDataProvider.swift; sourceTree = "<group>"; };
+		22C5C753B53A0113F019DEF7 /* StageShaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = StageShaders.metal; sourceTree = "<group>"; };
+		BBB1E9D5359840F315050309 /* MetalStageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalStageView.swift; sourceTree = "<group>"; };
+		07F242C0F465F84F57A849AA /* StageRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StageRenderer.swift; sourceTree = "<group>"; };
+		1C516B27F735B1AF4652FF9A /* SceneIR.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneIR.swift; sourceTree = "<group>"; };
+		7E9A6CD300B0F7F97E948F72 /* FoldedStageGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldedStageGeometry.swift; sourceTree = "<group>"; };
+		B6A75FCF72A4703467114E74 /* PanelProjection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelProjection.swift; sourceTree = "<group>"; };
+		5E298AC89006A6FC05025BD5 /* ARKitFaceEyeProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARKitFaceEyeProvider.swift; sourceTree = "<group>"; };
+		A102F102E20243039404A506 /* AvatarExpressionFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarExpressionFilter.swift; sourceTree = "<group>"; };
+		A101F101E20243039404A505 /* AvatarTrackingFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarTrackingFrame.swift; sourceTree = "<group>"; };
+		287C4754CA62A5231D8F7FB6 /* CalibrationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalibrationStore.swift; sourceTree = "<group>"; };
+		592D583394ADE6452688EF79 /* EyeTrackingProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EyeTrackingProvider.swift; sourceTree = "<group>"; };
+		E5ECACA058CEFD1414E123BF /* OneEuroFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneEuroFilter.swift; sourceTree = "<group>"; };
+		1ECE37DD437E4834E260F578 /* PhoropterCalibrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoropterCalibrator.swift; sourceTree = "<group>"; };
+		59DD787C33848A892CE98650 /* PosePredictor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PosePredictor.swift; sourceTree = "<group>"; };
+		8E770B3E63F29BBA17163D80 /* DiagnosticsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsSheet.swift; sourceTree = "<group>"; };
+		2012086FACB28C4053BF6182 /* FloorControlBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloorControlBar.swift; sourceTree = "<group>"; };
+		35318C6A0C7CDE462CB1CE51 /* PhoropterOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoropterOverlayView.swift; sourceTree = "<group>"; };
+		B147580C78E40629D3F5D692 /* PostureOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostureOverlayView.swift; sourceTree = "<group>"; };
+		D57494725EFEBBD285ECF181 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A105F105E20243039404A509 /* AvatarTrackingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarTrackingTests.swift; sourceTree = "<group>"; };
+		A106F106E20243039404A50A /* HoloAvatarPipelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoloAvatarPipelineTests.swift; sourceTree = "<group>"; };
+		EA12B40DEE4078957570F580 /* MarketDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketDataTests.swift; sourceTree = "<group>"; };
+		4D3BE97438F50D3316029F34 /* PanelProjectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelProjectionTests.swift; sourceTree = "<group>"; };
+		A2E89145418873E3D2FF6F1F /* StageNormalizerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StageNormalizerTests.swift; sourceTree = "<group>"; };
+		36BFD56E865E5BC1B2FEAE87 /* TrackerMathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackerMathTests.swift; sourceTree = "<group>"; };
+		167D6865886F66F2FAF11A32 /* Ghostlight.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ghostlight.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2CA4BE9690A0960D5CF9C89A /* GhostlightTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GhostlightTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		31C41D56BE83388483F955C7 /* Metal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Metal.framework; path = System/Library/Frameworks/Metal.framework; sourceTree = SDKROOT; };
+		F257EC2577C8BEC340DDB1CE /* MetalKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MetalKit.framework; path = System/Library/Frameworks/MetalKit.framework; sourceTree = SDKROOT; };
+		490DEB87F1E0DEC60E28BEC9 /* ModelIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ModelIO.framework; path = System/Library/Frameworks/ModelIO.framework; sourceTree = SDKROOT; };
+		72BA0E9212A9EEAC578DD096 /* ARKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ARKit.framework; path = System/Library/Frameworks/ARKit.framework; sourceTree = SDKROOT; };
+		61CC3C4B294953B388D9B1DE /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		1A9E0FD6293B4B5EC3BF1165 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
+		AFAD17F95A2F0085D67A7616 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		9A851080AB1863C337CE4459 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		163BA5B0EC92BB31BD012972 /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
+		5902F8C2BB2D0C51A542896A /* Vision.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Vision.framework; path = System/Library/Frameworks/Vision.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B2CC6566AA1BB905D634C1CE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1EB15D8E3D707F16A82F784C /* Metal.framework in Frameworks */,
+				CBA13A1E8871E2A4C59069DD /* MetalKit.framework in Frameworks */,
+				7FE84AF93A9F82CFD983F3BE /* ModelIO.framework in Frameworks */,
+				EC876ED71A7ADB643A2D4566 /* ARKit.framework in Frameworks */,
+				9C9ADE57A6CFC0B510F16793 /* AVFoundation.framework in Frameworks */,
+				2B7E30969D13CF712FF12D23 /* CoreMotion.framework in Frameworks */,
+				FD21F2FC75098D6824F9324E /* QuartzCore.framework in Frameworks */,
+				A49CCD2F1DA42A8519D1E3AA /* SwiftUI.framework in Frameworks */,
+				6EAACF4866F9705E370E1D0C /* UniformTypeIdentifiers.framework in Frameworks */,
+				91114D6A98C1FF4F2993F81A /* Vision.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F690AD53AAE66C36B1B09931 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A86728F7E615DDAF1F3F30B2 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				C4379D769FCD7DE0DB045193 /* AppState.swift */,
+				ED560DAFD59CEA71EE9273AD /* GhostlightApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		BD9FBBC39365DBDF3EAC1473 /* Assets */ = {
+			isa = PBXGroup;
+			children = (
+				4F01D4B3317C0FD78468A053 /* AssetImporter.swift */,
+				A103F103E20243039404A507 /* GLBAvatarImporter.swift */,
+				867F02DCB22FF211954E0D9A /* ImportedAssetLibrary.swift */,
+				8B290351192D73F946068F9A /* StageNormalizer.swift */,
+			);
+			path = Assets;
+			sourceTree = "<group>";
+		};
+		EFD4EE7F0523EF4D1A075637 /* Content */ = {
+			isa = PBXGroup;
+			children = (
+				F81D34DCFE2AF3B4410B7C85 /* CalibrationCubeContent.swift */,
+				6003B6E6512C67B2C8B8950A /* HoloBotContent.swift */,
+				A104F104E20243039404A508 /* HoloMirrorContent.swift */,
+				B6B247FF41FC283418A9D7C5 /* HoloStocksContent.swift */,
+			);
+			path = Content;
+			sourceTree = "<group>";
+		};
+		351F05A5D8423D7B6891ACEC /* Market */ = {
+			isa = PBXGroup;
+			children = (
+				F98EBB0212C6B8B34A225685 /* MarketDataProvider.swift */,
+			);
+			path = Market;
+			sourceTree = "<group>";
+		};
+		7B3ADCA72AD44A232A069138 /* Shaders */ = {
+			isa = PBXGroup;
+			children = (
+				22C5C753B53A0113F019DEF7 /* StageShaders.metal */,
+			);
+			path = Shaders;
+			sourceTree = "<group>";
+		};
+		3C50FCDE2E916AED46168869 /* Renderer */ = {
+			isa = PBXGroup;
+			children = (
+				7B3ADCA72AD44A232A069138 /* Shaders */,
+				BBB1E9D5359840F315050309 /* MetalStageView.swift */,
+				07F242C0F465F84F57A849AA /* StageRenderer.swift */,
+			);
+			path = Renderer;
+			sourceTree = "<group>";
+		};
+		57C8DB52C0749AC331C5AE1A /* Scene */ = {
+			isa = PBXGroup;
+			children = (
+				1C516B27F735B1AF4652FF9A /* SceneIR.swift */,
+			);
+			path = Scene;
+			sourceTree = "<group>";
+		};
+		0B4B133299B4D6571E3829D7 /* Stage */ = {
+			isa = PBXGroup;
+			children = (
+				7E9A6CD300B0F7F97E948F72 /* FoldedStageGeometry.swift */,
+				B6A75FCF72A4703467114E74 /* PanelProjection.swift */,
+			);
+			path = Stage;
+			sourceTree = "<group>";
+		};
+		A6A5A58497EEF33D8F876CD1 /* Tracking */ = {
+			isa = PBXGroup;
+			children = (
+				5E298AC89006A6FC05025BD5 /* ARKitFaceEyeProvider.swift */,
+				A102F102E20243039404A506 /* AvatarExpressionFilter.swift */,
+				A101F101E20243039404A505 /* AvatarTrackingFrame.swift */,
+				287C4754CA62A5231D8F7FB6 /* CalibrationStore.swift */,
+				592D583394ADE6452688EF79 /* EyeTrackingProvider.swift */,
+				E5ECACA058CEFD1414E123BF /* OneEuroFilter.swift */,
+				1ECE37DD437E4834E260F578 /* PhoropterCalibrator.swift */,
+				59DD787C33848A892CE98650 /* PosePredictor.swift */,
+			);
+			path = Tracking;
+			sourceTree = "<group>";
+		};
+		740A22BF61EFEA37A467C65F /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				8E770B3E63F29BBA17163D80 /* DiagnosticsSheet.swift */,
+				2012086FACB28C4053BF6182 /* FloorControlBar.swift */,
+				35318C6A0C7CDE462CB1CE51 /* PhoropterOverlayView.swift */,
+				B147580C78E40629D3F5D692 /* PostureOverlayView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		22977C76D49DBC86ECFA8CB5 /* Ghostlight */ = {
+			isa = PBXGroup;
+			children = (
+				A86728F7E615DDAF1F3F30B2 /* App */,
+				BD9FBBC39365DBDF3EAC1473 /* Assets */,
+				FA436C5E0CFEF2EAA9E92F96 /* Assets.xcassets */,
+				EFD4EE7F0523EF4D1A075637 /* Content */,
+				351F05A5D8423D7B6891ACEC /* Market */,
+				3C50FCDE2E916AED46168869 /* Renderer */,
+				57C8DB52C0749AC331C5AE1A /* Scene */,
+				0B4B133299B4D6571E3829D7 /* Stage */,
+				A6A5A58497EEF33D8F876CD1 /* Tracking */,
+				740A22BF61EFEA37A467C65F /* UI */,
+				D57494725EFEBBD285ECF181 /* Info.plist */,
+			);
+			path = Ghostlight;
+			sourceTree = "<group>";
+		};
+		6CE37CB9F63AC999C99AEF79 /* GhostlightTests */ = {
+			isa = PBXGroup;
+			children = (
+				A105F105E20243039404A509 /* AvatarTrackingTests.swift */,
+				A106F106E20243039404A50A /* HoloAvatarPipelineTests.swift */,
+				EA12B40DEE4078957570F580 /* MarketDataTests.swift */,
+				4D3BE97438F50D3316029F34 /* PanelProjectionTests.swift */,
+				A2E89145418873E3D2FF6F1F /* StageNormalizerTests.swift */,
+				36BFD56E865E5BC1B2FEAE87 /* TrackerMathTests.swift */,
+			);
+			path = GhostlightTests;
+			sourceTree = "<group>";
+		};
+		979B036EE673756983DEC497 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				167D6865886F66F2FAF11A32 /* Ghostlight.app */,
+				2CA4BE9690A0960D5CF9C89A /* GhostlightTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E918960660189BD8B3A4A11C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				31C41D56BE83388483F955C7 /* Metal.framework */,
+				F257EC2577C8BEC340DDB1CE /* MetalKit.framework */,
+				490DEB87F1E0DEC60E28BEC9 /* ModelIO.framework */,
+				72BA0E9212A9EEAC578DD096 /* ARKit.framework */,
+				61CC3C4B294953B388D9B1DE /* AVFoundation.framework */,
+				1A9E0FD6293B4B5EC3BF1165 /* CoreMotion.framework */,
+				AFAD17F95A2F0085D67A7616 /* QuartzCore.framework */,
+				9A851080AB1863C337CE4459 /* SwiftUI.framework */,
+				163BA5B0EC92BB31BD012972 /* UniformTypeIdentifiers.framework */,
+				5902F8C2BB2D0C51A542896A /* Vision.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		61E2039F7D179AEFA62260FB = {
+			isa = PBXGroup;
+			children = (
+				22977C76D49DBC86ECFA8CB5 /* Ghostlight */,
+				6CE37CB9F63AC999C99AEF79 /* GhostlightTests */,
+				E918960660189BD8B3A4A11C /* Frameworks */,
+				979B036EE673756983DEC497 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FB01EC7D8FF5DEB4FC85B061 /* Ghostlight */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2540B1C993E40A00D428821D /* Build configuration list for PBXNativeTarget "Ghostlight" */;
+			buildPhases = (
+				B0D21C4DC3E5F80C0E1EE19A /* Sources */,
+				B2CC6566AA1BB905D634C1CE /* Frameworks */,
+				8BC6100A27D29C0CFF6AF332 /* Resources */,
+				BD76734EC53A9BFF327005D4 /* Copy Metal Shaders */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Ghostlight;
+			productName = Ghostlight;
+			productReference = 167D6865886F66F2FAF11A32 /* Ghostlight.app */;
+			productType = "com.apple.product-type.application";
+		};
+		48B3E798C2A6B7586E4F3F31 /* GhostlightTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1EC575D1C9011AB81A0C2988 /* Build configuration list for PBXNativeTarget "GhostlightTests" */;
+			buildPhases = (
+				8D96A791EE7CAA4B8879D32B /* Sources */,
+				F690AD53AAE66C36B1B09931 /* Frameworks */,
+				EA1F40BAFA38CE9CF6104C29 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				321C831C2E840734D3B989F8 /* PBXTargetDependency */,
+			);
+			name = GhostlightTests;
+			productName = GhostlightTests;
+			productReference = 2CA4BE9690A0960D5CF9C89A /* GhostlightTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		093EC0071C82FD6BDEC40E47 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					FB01EC7D8FF5DEB4FC85B061 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					48B3E798C2A6B7586E4F3F31 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = FB01EC7D8FF5DEB4FC85B061;
+					};
+				};
+			};
+			buildConfigurationList = B4D2839B7B797147EE9622F1 /* Build configuration list for PBXProject "Ghostlight" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 61E2039F7D179AEFA62260FB;
+			productRefGroup = 979B036EE673756983DEC497 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FB01EC7D8FF5DEB4FC85B061 /* Ghostlight */,
+				48B3E798C2A6B7586E4F3F31 /* GhostlightTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8BC6100A27D29C0CFF6AF332 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8895D4A5FA01E2C1B63F73FA /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EA1F40BAFA38CE9CF6104C29 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B0D21C4DC3E5F80C0E1EE19A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				705758EC5F5B7E9439BF8F3F /* AppState.swift in Sources */,
+				3ACABD5284A3A2BC807C68CF /* GhostlightApp.swift in Sources */,
+				6494151319678EFF1D25BBC6 /* AssetImporter.swift in Sources */,
+				B103F103E20243039404A507 /* GLBAvatarImporter.swift in Sources */,
+				AD7CD6614A1743AD41DD4074 /* ImportedAssetLibrary.swift in Sources */,
+				4E53F3A891B3D39CACC7A189 /* StageNormalizer.swift in Sources */,
+				00303B79968A0AE34D3B959B /* CalibrationCubeContent.swift in Sources */,
+				BEAB79D234F7E0BF6533828F /* HoloBotContent.swift in Sources */,
+				B104F104E20243039404A508 /* HoloMirrorContent.swift in Sources */,
+				25BC72760EF636FC96964E6D /* HoloStocksContent.swift in Sources */,
+				D275995019747F1901FC8EB9 /* MarketDataProvider.swift in Sources */,
+				33F8F43779D09CFAE12ED271 /* MetalStageView.swift in Sources */,
+				CED4BCD87463721567CD2712 /* StageRenderer.swift in Sources */,
+				C543F9B970F793BFEA1AFE06 /* SceneIR.swift in Sources */,
+				6A505F860C25C196A196A925 /* FoldedStageGeometry.swift in Sources */,
+				47F3D2BFA8CBCB4E4812A17F /* PanelProjection.swift in Sources */,
+				BE6E2933008523675CD16BC4 /* ARKitFaceEyeProvider.swift in Sources */,
+				B102F102E20243039404A506 /* AvatarExpressionFilter.swift in Sources */,
+				B101F101E20243039404A505 /* AvatarTrackingFrame.swift in Sources */,
+				3F5DABBA2A0CA2E80F5781A1 /* CalibrationStore.swift in Sources */,
+				D685D804276B13D069861D5B /* EyeTrackingProvider.swift in Sources */,
+				EB6DE1CB64F08F0226278264 /* OneEuroFilter.swift in Sources */,
+				9862AFC8E7AEDEF4A667EA20 /* PhoropterCalibrator.swift in Sources */,
+				959181A77C495622EF6204A1 /* PosePredictor.swift in Sources */,
+				955EA5D33FC4FB833E2AC688 /* DiagnosticsSheet.swift in Sources */,
+				B16D0DB8974A4202012F0C47 /* FloorControlBar.swift in Sources */,
+				19DD407E78C0F3015C87A56C /* PhoropterOverlayView.swift in Sources */,
+				7B1650220174AEB7ADB99B5E /* PostureOverlayView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8D96A791EE7CAA4B8879D32B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B105F105E20243039404A509 /* AvatarTrackingTests.swift in Sources */,
+				B106F106E20243039404A50A /* HoloAvatarPipelineTests.swift in Sources */,
+				B71E7CCC13872EB2DAA31535 /* MarketDataTests.swift in Sources */,
+				F0750F9F3945C14386F16B94 /* PanelProjectionTests.swift in Sources */,
+				298F63480ABFB656546BE60F /* StageNormalizerTests.swift in Sources */,
+				6A0B8C5E6E1043B9E8F20A39 /* TrackerMathTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		321C831C2E840734D3B989F8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FB01EC7D8FF5DEB4FC85B061 /* Ghostlight */;
+			targetProxy = 956157DD8056BEE5CD1A1203 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		CCB9039BC5B0FE934A4D4E26 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A083B041A1CC83BDA5FF2D70 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C88215E804C4895B83C16151 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Ghostlight/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ghostlight;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		96E0563E6A40D6A69A24777B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Ghostlight/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ghostlight;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A8162925E3DCF80AF2EF0541 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ghostlight.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Ghostlight.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Ghostlight";
+			};
+			name = Debug;
+		};
+		C6DE131FD1B2AF375A028634 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.ghostlight.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Ghostlight.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Ghostlight";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B4D2839B7B797147EE9622F1 /* Build configuration list for PBXProject "Ghostlight" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CCB9039BC5B0FE934A4D4E26 /* Debug */,
+				A083B041A1CC83BDA5FF2D70 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2540B1C993E40A00D428821D /* Build configuration list for PBXNativeTarget "Ghostlight" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C88215E804C4895B83C16151 /* Debug */,
+				96E0563E6A40D6A69A24777B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1EC575D1C9011AB81A0C2988 /* Build configuration list for PBXNativeTarget "GhostlightTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A8162925E3DCF80AF2EF0541 /* Debug */,
+				C6DE131FD1B2AF375A028634 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 093EC0071C82FD6BDEC40E47 /* Project object */;
+}
