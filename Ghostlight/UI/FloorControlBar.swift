@@ -1121,6 +1121,28 @@ struct MarketAndModelsSheet: View {
                             .foregroundStyle(.cyan)
                     }
 
+                    if appState.canSaveFraming {
+                        Button {
+                            appState.saveFraming()
+                        } label: {
+                            Label(appState.savedFraming == nil ? "Save Framing" : "Replace Saved Framing",
+                                  systemImage: "bookmark")
+                        }
+                        if let framing = appState.savedFraming {
+                            Button {
+                                appState.restoreFraming()
+                            } label: {
+                                HStack {
+                                    Label("Restore Framing", systemImage: "arrow.uturn.backward")
+                                    Spacer()
+                                    Text(String(format: "%.0f° · %.2f×", framing.angle * 180 / .pi, framing.scale))
+                                        .monospacedDigit()
+                                }
+                            }
+                            .accessibilityHint("Restores this stage’s angle and zoom and stops auto-rotation")
+                        }
+                    }
+
                     Button {
                         appState.resetTurntableAndScale()
                     } label: {

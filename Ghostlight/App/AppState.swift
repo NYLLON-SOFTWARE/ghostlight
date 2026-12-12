@@ -96,7 +96,27 @@ final class AppState: ObservableObject {
     @Published var showCandlesticks: Bool = false
     @Published var manualFloorScrubEnabled: Bool = false
     @Published private(set) var scrubbedBar: OHLCVBar?
-    @Published var selectedAssetRecordID: UUID?
+    @Published var selectedAssetRecordID: UUID? {
+        didSet {
+            if oldValue != selectedAssetRecordID { savedFramings[.assets] = nil }
+        }
+    }
+
+    struct StageFraming {
+        let angle: Float
+        let scale: Float
+        let assetPitch: Float?
+    }
+
+    @Published private var savedFramings: [StageMode: StageFraming] = [:]
+
+    var savedFraming: StageFraming? { savedFramings[stageMode] }
+
+    var canSaveFraming: Bool {
+        guard stageMode == .assets else { return stageMode != .calibration }
+        guard let selectedAssetRecordID else { return false }
+        return activeImportedContent?.record.id == selectedAssetRecordID
+    }
     @Published private(set) var activeImportedContent: ImportedAssetContent?
 
     // Published Holo Mirror avatar & tracking state
@@ -934,6 +954,25 @@ final class AppState: ObservableObject {
         if let assetContent = activeImportedContent {
             assetContent.autoSpinEnabled = false
             assetContent.yawAngle = liveTurntableAngle
+        }
+    }
+
+    func saveFraming() {
+        guard canSaveFraming else { return }
+        savedFramings[stageMode] = StageFraming(
+            angle: liveTurntableAngle,
+            scale: stageScale,
+            assetPitch: stageMode == .assets ? activeImportedContent?.pitchAngle : nil
+        )
+    }
+
+    func restoreFraming() {
+        guard canSaveFraming, let savedFraming else { return }
+        isAutoRotateEnabled = false
+        adjustTurntable(deltaRadians: savedFraming.angle - liveTurntableAngle)
+        setStageScale(savedFraming.scale)
+        if let pitch = savedFraming.assetPitch {
+            activeImportedContent?.pitchAngle = pitch
         }
     }
 
