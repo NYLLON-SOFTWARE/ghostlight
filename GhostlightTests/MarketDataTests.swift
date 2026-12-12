@@ -829,6 +829,20 @@ final class MarketDataTests: XCTestCase {
     }
 
     @MainActor
+    func testFramingLockAlsoGuardsManualOrbitAndCalibrationZoom() {
+        let state = AppState()
+        state.trackingMode = .manual
+        let eye = state.manualEyeProvider.currentEyeMeters
+        state.isFramingLocked = true
+        state.setStageMode(.droid)
+        state.handleFloorDrag(point: .zero, delta: SIMD2<Float>(0.1, 0.1), phase: .changed)
+        XCTAssertEqual(state.manualEyeProvider.currentEyeMeters, eye)
+        state.setStageMode(.calibration)
+        state.handleFloorPinch(scale: 1.2)
+        XCTAssertEqual(state.manualEyeProvider.currentEyeMeters, eye)
+    }
+
+    @MainActor
     func testFramingLockPreventsPinchWithoutPausingAutoRotation() {
         let state = AppState()
         state.setStageMode(.droid)
@@ -872,6 +886,14 @@ final class MarketDataTests: XCTestCase {
         appState.handleFloorDrag(point: .zero, delta: .zero, phase: .ended)
         XCTAssertEqual(assetContent.yawAngle, draggedYaw)
         XCTAssertEqual(assetContent.pitchAngle, 0)
+        appState.isAutoRotateEnabled = true
+        appState.stepAutoRotate(dt: 0.04)
+        let firstStep = appState.liveTurntableAngle - draggedYaw
+        appState.handleFloorDrag(point: .zero, delta: .zero, phase: .ended)
+        appState.stepAutoRotate(dt: 0.04)
+        XCTAssertGreaterThan(appState.liveTurntableAngle - draggedYaw, 2 * firstStep)
+        appState.isAutoRotateEnabled = false
+        appState.adjustTurntable(deltaRadians: draggedYaw - appState.liveTurntableAngle)
         appState.isFramingLocked = false
         XCTAssertEqual(appState.liveTurntableAngle, draggedYaw, accuracy: 1e-5)
 

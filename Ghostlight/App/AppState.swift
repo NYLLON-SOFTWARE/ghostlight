@@ -87,9 +87,9 @@ final class AppState: ObservableObject {
     private(set) var liveTurntableAngle: Float = 0.0
     static let autoRotateSpeedRadiansPerSecond: Float = 0.36
     @Published var isFramingLocked = false {
-        didSet {
-            guard isFramingLocked, isUserDraggingTurntable else { return }
-            if stageMode == .assets {
+        willSet {
+            guard newValue, !isFramingLocked, isUserDraggingTurntable else { return }
+            if stageMode == .assets, activeImportedContent != nil {
                 handleFloorDrag(point: .zero, delta: .zero, phase: .ended)
             } else {
                 endTurntableDrag()
@@ -793,7 +793,7 @@ final class AppState: ObservableObject {
         )
 
         let assetContent = (stageMode == .assets) ? activeImportedContent : nil
-        if assetContent != nil, isFramingLocked, phase != .ended { return }
+        if assetContent != nil, isFramingLocked { return }
         if assetContent != nil, phase == .began {
             beginTurntableDrag()
         }
@@ -819,7 +819,7 @@ final class AppState: ObservableObject {
             }
         }
 
-        if !handled && trackingMode == .manual {
+        if !handled && trackingMode == .manual && !isFramingLocked {
             if phase == .changed {
                 manualEyeProvider.orbit(deltaX: delta.x, deltaY: delta.y, around: stageGeometry.stagePivot)
             } else if phase == .ended {
@@ -830,9 +830,8 @@ final class AppState: ObservableObject {
 
     func handleFloorPinch(scale: Float) {
         noteUserInteraction()
-        guard scale.isFinite, scale > 0.05 else { return }
+        guard !isFramingLocked, scale.isFinite, scale > 0.05 else { return }
         if stageMode == .stocks || stageMode == .droid || stageMode == .mirror || stageMode == .assets {
-            guard !isFramingLocked else { return }
             setStageScale(stageScale * scale)
         } else if trackingMode == .manual {
             manualEyeProvider.zoom(scaleFactor: scale, around: stageGeometry.stagePivot)
