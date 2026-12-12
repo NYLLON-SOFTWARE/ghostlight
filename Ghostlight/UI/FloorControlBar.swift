@@ -1121,12 +1121,6 @@ struct MarketAndModelsSheet: View {
                             .foregroundStyle(.cyan)
                     }
 
-                    Button {
-                        appState.resetTurntableAndScale()
-                    } label: {
-                        Label("Reset Angle (0°) & Zoom (1.0×)", systemImage: "arrow.counterclockwise.circle")
-                    }
-
                     if appState.canSaveFraming {
                         Button {
                             appState.saveFraming()
@@ -1138,13 +1132,21 @@ struct MarketAndModelsSheet: View {
                             Button {
                                 appState.restoreFraming()
                             } label: {
-                                Label("Restore Framing", systemImage: "arrow.uturn.backward")
-                                Spacer()
-                                Text(String(format: "%.0f° · %.2f×", framing.angle * 180 / .pi, framing.scale))
-                                    .monospacedDigit()
+                                HStack {
+                                    Label("Restore Framing", systemImage: "arrow.uturn.backward")
+                                    Spacer()
+                                    Text(String(format: "%.0f° · %.2f×", framing.angle * 180 / .pi, framing.scale))
+                                        .monospacedDigit()
+                                }
                             }
                             .accessibilityHint("Restores this stage’s angle and zoom and stops auto-rotation")
                         }
+                    }
+
+                    Button {
+                        appState.resetTurntableAndScale()
+                    } label: {
+                        Label("Reset Angle (0°) & Zoom (1.0×)", systemImage: "arrow.counterclockwise.circle")
                     }
                 }
             }
