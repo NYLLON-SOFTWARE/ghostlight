@@ -868,6 +868,58 @@ final class MarketDataTests: XCTestCase {
     }
 
     @MainActor
+    func testSavedAssetFramingIncludesPitchAndExpiresWhenSelectionChanges() throws {
+        let device = try XCTUnwrap(MTLCreateSystemDefaultDevice())
+        let mesh = try XCTUnwrap(ProceduralPrimitives.makeBox(device: device, size: SIMD3<Float>(repeating: 0.03)))
+        let record = ImportedAssetRecord(name: "Box", fileName: "box.obj", fileExtension: "obj", triangleCount: 12)
+        let asset = ImportedAssetContent(record: record, modelRoot: StageNode(name: "Box", mesh: mesh), upAxis: .yUp)
+        let state = AppState()
+        state.setActiveImportedContentForTest(asset)
+        state.selectedAssetRecordID = record.id
+        state.setStageMode(.assets)
+        asset.pitchAngle = 0.3
+        state.saveFraming()
+        state.resetTurntableAndScale()
+        state.restoreFraming()
+        XCTAssertEqual(asset.pitchAngle, 0.3)
+        state.selectedAssetRecordID = UUID()
+        XCTAssertNil(state.savedFraming)
+        XCTAssertFalse(state.canSaveFraming)
+    }
+
+    @MainActor
+    func testFramingRecallsLiveAngleAndScaleForCurrentStageOnly() {
+        let state = AppState()
+        state.setStageMode(.droid)
+        state.setStageScale(1.25)
+        state.syncActiveContentTransformsForRender(dt: 0.02, timestamp: 0.02)
+        let angle = state.liveTurntableAngle
+        XCTAssertNotEqual(angle, state.turntableAngle)
+        state.saveFraming()
+        state.setStageMode(.stocks)
+        XCTAssertNil(state.savedFraming)
+        state.restoreFraming()
+        XCTAssertTrue(state.isAutoRotateEnabled)
+        state.setStageMode(.droid)
+        state.resetTurntableAndScale()
+        state.restoreFraming()
+        state.syncActiveContentTransformsForRender(dt: 0.04, timestamp: 1)
+        XCTAssertFalse(state.isAutoRotateEnabled)
+        XCTAssertEqual(state.liveTurntableAngle, angle, accuracy: 1e-6)
+        XCTAssertEqual(state.turntableAngle, angle, accuracy: 1e-6)
+        XCTAssertEqual(state.stageScale, 1.25)
+
+        state.adjustTurntable(deltaRadians: 3)
+        state.saveFraming()
+        state.adjustTurntable(deltaRadians: 0.5)
+        state.restoreFraming()
+        XCTAssertEqual(state.liveTurntableAngle, angle + 3, accuracy: 1e-5)
+        state.setStageMode(.calibration)
+        state.saveFraming()
+        XCTAssertNil(state.savedFraming)
+    }
+
+    @MainActor
     func testPacedTurntableAngleSyncsDialDuringAutoRotation() {
         let appState = AppState()
         XCTAssertTrue(appState.isAutoRotateEnabled)
