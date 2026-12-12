@@ -86,6 +86,16 @@ final class AppState: ObservableObject {
     /// with zero SwiftUI `objectWillChange` churn.
     private(set) var liveTurntableAngle: Float = 0.0
     static let autoRotateSpeedRadiansPerSecond: Float = 0.36
+    @Published var isFramingLocked = false {
+        willSet {
+            guard newValue, !isFramingLocked, isUserDraggingTurntable else { return }
+            if stageMode == .assets, activeImportedContent != nil {
+                handleFloorDrag(point: .zero, delta: .zero, phase: .ended)
+            } else {
+                endTurntableDrag()
+            }
+        }
+    }
     private var isUserDraggingTurntable: Bool = false
     private var autoRotateResumeRamp: Float = 1.0
     private var lastTurntablePublishTime: CFTimeInterval = 0
@@ -783,6 +793,7 @@ final class AppState: ObservableObject {
         )
 
         let assetContent = (stageMode == .assets) ? activeImportedContent : nil
+        if assetContent != nil, isFramingLocked { return }
         if assetContent != nil, phase == .began {
             beginTurntableDrag()
         }
@@ -809,7 +820,7 @@ final class AppState: ObservableObject {
         }
 
         if !handled && trackingMode == .manual {
-            if phase == .changed {
+            if phase == .changed && !isFramingLocked {
                 manualEyeProvider.orbit(deltaX: delta.x, deltaY: delta.y, around: stageGeometry.stagePivot)
             } else if phase == .ended {
                 calibrationStore.settings.manualEyeMeters = manualEyeProvider.currentEyeMeters
@@ -819,7 +830,7 @@ final class AppState: ObservableObject {
 
     func handleFloorPinch(scale: Float) {
         noteUserInteraction()
-        guard scale.isFinite, scale > 0.05 else { return }
+        guard !isFramingLocked, scale.isFinite, scale > 0.05 else { return }
         if stageMode == .stocks || stageMode == .droid || stageMode == .mirror || stageMode == .assets {
             setStageScale(stageScale * scale)
         } else if trackingMode == .manual {
